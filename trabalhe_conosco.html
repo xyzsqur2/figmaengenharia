@@ -59,7 +59,7 @@
 
     <section class="section" id="vagas">
       <div class="container">
-        <div class="jobs-list hidden" id="jobsList">
+        <div class="jobs-list" id="jobsList">
           <div class="section-title reveal" style="margin-bottom:2rem;">
             <span class="eyebrow">Vagas abertas</span>
             <h2>Oportunidades na ISS Engenharia</h2>
@@ -282,6 +282,8 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openJob(card.dataset.job); }
         });
       });
+      jobsGrid.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      document.querySelectorAll('#vagas .reveal').forEach(el => el.classList.add('visible'));
     }
 
     function openJob(slug) {
