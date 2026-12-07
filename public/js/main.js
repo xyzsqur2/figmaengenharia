@@ -1,148 +1,143 @@
+(function () {
+  'use strict';
 
+  // Year
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-(function() {
-  "use strict";
-
-  /**
-   * Apply .scrolled class to the body as the page is scrolled down
-   */
-  function toggleScrolled() {
-    const selectBody = document.querySelector('body');
-    const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
-  }
-
-  document.addEventListener('scroll', toggleScrolled);
-  window.addEventListener('load', toggleScrolled);
-
-  /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
-  }
-  mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
+  // Mobile nav
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-
-  });
-
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
-  });
-
-  /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
     });
   }
 
-  /**
-   * Scroll top button
-   */
-  let scrollTop = document.querySelector('.scroll-top');
-
-  function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
-    }
-  }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-
-  window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
-
-  
- 
-
-  /**
-   * Initiate glightbox
-   */
- 
-
-  /**
-   * Init isotope layout and filters
-   */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
+  // Reveal on scroll
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
       });
-    });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
-  });
-
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
-      }
-    });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  window.addEventListener("load", initSwiper);
+  // Cookie banner
+  var banner = document.getElementById('cookieBanner');
+  function setCookie(n, v, d) { var e = new Date(); e.setTime(e.getTime() + d * 86400000); document.cookie = n + '=' + v + ';expires=' + e.toUTCString() + ';path=/'; }
+  function getCookie(n) { var m = document.cookie.match(new RegExp('(^| )' + n + '=([^;]+)')); return m ? m[2] : null; }
+  if (banner && !getCookie('cookies_accepted')) { banner.style.display = 'flex'; }
+  var accept = document.getElementById('cookieAccept');
+  var decline = document.getElementById('cookieDecline');
+  if (accept) accept.addEventListener('click', function () { setCookie('cookies_accepted', 'true', 365); banner.style.display = 'none'; });
+  if (decline) decline.addEventListener('click', function () { setCookie('cookies_accepted', 'false', 365); banner.style.display = 'none'; });
 
- 
+  // Masks
+  function maskPhone(v) {
+    v = v.replace(/\D/g, '').slice(0, 11);
+    if (v.length <= 10) {
+      v = v.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{4})(\d)/, '$1-$2');
+    } else {
+      v = v.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
+    }
+    return v;
+  }
+  function maskCnpj(v) {
+    v = v.replace(/\D/g, '').slice(0, 14);
+    v = v.replace(/^(\d{2})(\d)/, '$1.$2');
+    v = v.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
+    v = v.replace(/\.(\d{3})(\d)/, '.$1/$2');
+    v = v.replace(/(\d{4})(\d)/, '$1-$2');
+    return v;
+  }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function validCnpj(v) {
+    v = v.replace(/\D/g, '');
+    if (v.length !== 14 || /^(\d)\1+$/.test(v)) return false;
+    var t = v.length - 2, d = v.substring(t), n = v.substring(0, t), s = 0, p = t - 7;
+    for (var i = t; i >= 1; i--) { s += parseInt(n.charAt(t - i), 10) * p--; if (p < 2) p = 9; }
+    var r = s % 11 < 2 ? 0 : 11 - (s % 11);
+    if (r !== parseInt(d.charAt(0), 10)) return false;
+    t++; n = v.substring(0, t); s = 0; p = t - 7;
+    for (var i = t; i >= 1; i--) { s += parseInt(n.charAt(t - i), 10) * p--; if (p < 2) p = 9; }
+    r = s % 11 < 2 ? 0 : 11 - (s % 11);
+    return r === parseInt(d.charAt(1), 10);
+  }
 
+  var telefone = document.getElementById('telefone');
+  var cnpj = document.getElementById('cnpj');
+  if (telefone) telefone.addEventListener('input', function () { this.value = maskPhone(this.value); });
+  if (cnpj) cnpj.addEventListener('input', function () { this.value = maskCnpj(this.value); });
+
+  // Service preselect
+  document.querySelectorAll('[data-service]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var s = document.getElementById('servico');
+      if (s) {
+        var val = btn.getAttribute('data-service');
+        Array.prototype.forEach.call(s.options, function (o) {
+          if (o.value === val || o.text === val) o.selected = true;
+        });
+      }
+    });
+  });
+
+  // Form submission
+  var form = document.getElementById('budgetForm');
+  var status = document.getElementById('formStatus');
+  var submitBtn = document.getElementById('submitBtn');
+  function showError(id, show) {
+    var el = document.querySelector('.field-error[data-for="' + id + '"]');
+    if (el) el.style.display = show ? 'block' : 'none';
+  }
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      var nome = document.getElementById('nome').value.trim();
+      var tel = document.getElementById('telefone').value.replace(/\D/g, '');
+      var email = document.getElementById('email').value.trim();
+      var servico = document.getElementById('servico').value;
+      var msg = document.getElementById('mensagem').value.trim();
+      var consent = document.getElementById('consent').checked;
+      var cnpjVal = document.getElementById('cnpj').value.trim();
+
+      showError('nome', !nome);
+      showError('telefone', tel.length < 10);
+      showError('email', !validEmail(email));
+      showError('servico', !servico);
+      showError('mensagem', !msg);
+      showError('consent', !consent);
+      showError('cnpj', cnpjVal && !validCnpj(cnpjVal));
+
+      if (!nome || tel.length < 10 || !validEmail(email) || !servico || !msg || !consent) ok = false;
+      if (cnpjVal && !validCnpj(cnpjVal)) ok = false;
+      if (!ok) return;
+
+      if (status) { status.className = 'status loading'; status.textContent = 'Enviando...'; status.style.display = 'block'; }
+      if (submitBtn) submitBtn.disabled = true;
+
+      emailjs.sendForm('service_y5jul64', 'template_chy841b', '#budgetForm')
+        .then(function () {
+          if (status) { status.className = 'status success'; status.textContent = 'Solicitação enviada com sucesso. Entraremos em contato.'; }
+          form.reset();
+        })
+        .catch(function (err) {
+          if (status) { status.className = 'status error'; status.textContent = 'Não foi possível enviar agora. Tente novamente ou use o formulário de contato.'; }
+          console.error(err);
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+    });
+  }
 })();

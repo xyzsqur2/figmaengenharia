@@ -1,587 +1,452 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>ISS - Engenharia</title>
-  <meta name="description" content="Soluções em automação industrial e predial, montagem de quadros elétricos, manutenção preventiva e consultoria técnica. Especialistas em sistemas SCADA, PLCs e eficiência energética.">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "EngineeringService",
-      "name": "ISS - Controle e Automação",
-      "description": "Soluções em automação industrial e predial, montagem de quadros elétricos, manutenção preventiva e consultoria técnica. Especialistas em sistemas SCADA, PLCs e eficiência energética.",
-      "url": "https://ISScontrol.com.br",
-      "image": "https://ISScontrol.com.br/public/img/hero-carousel/hero-carousel-2.jpg",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "BR"
-      },
-      "serviceType": [
-        "Automação Industrial",
-        "Automação Predial",
-        "Montagem de Quadros Elétricos",
-        "Manutenção Preventiva",
-        "Consultoria Técnica"
-      ],
-      "areaServed": "BR",
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Serviços de Automação",
-        "itemListElement": [
-          {
-            "@type": "OfferCatalog",
-            "name": "Serviços Prediais",
-            "itemListElement": [
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Execução de projetos de elétrica predial"
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Automação de sistemas HVAC"
-                }
-              }
-            ]
-          },
-          {
-            "@type": "OfferCatalog",
-            "name": "Serviços Industriais",
-            "itemListElement": [
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Montagem de quadros elétricos"
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Automação de máquinas e processos industriais"
-                }
-              }
-            ]
-          }
-        ]
-      }
-    }
-  </script>
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="ISSbsite">
-  <meta property="og:url" content="https://ISScontrol.com.br/">
-  <meta property="og:title" content="ISS - Controle e Automação">
-  <meta property="og:description" content="Soluções em automação industrial e predial, montagem de quadros elétricos, manutenção preventiva e consultoria técnica. Especialistas em sistemas SCADA, PLCs e eficiência energética.">
-  <meta property="og:image" content="https://ISScontrol.com.br/public/img/hero-carousel/hero-carousel-2.jpg">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://ISScontrol.com.br/">
-  <meta property="twitter:title" content="ISS - Controle e Automação">
-  <meta property="twitter:description" content="Soluções em automação industrial e predial, montagem de quadros elétricos, manutenção preventiva e consultoria técnica. Especialistas em sistemas SCADA, PLCs e eficiência energética.">
-  <meta property="twitter:image" content="https://ISScontrol.com.br/public/img/hero-carousel/hero-carousel-2.jpg">
-
-  <script>
-  // ... rest of your existing code ...
-    function getCookies() {
-      var cookies = document.cookie.split(';');
-      var cookieObj = {};
-      cookies.forEach(function (cookie) {
-        var parts = cookie.split('=');
-        var name = parts[0].trim();
-        var value = parts[1] ? parts[1].trim() : '';
-        cookieObj[name] = value;
-      });
-      return cookieObj;
-    }
-
-    // Exibir os cookies no console
-    var cookies = getCookies();
-    console.log(cookies);
-
-  </script>
-  <script>
-    var userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    let myIpAdress = '';
-    let largura_da_tela = '';
-    let altura_da_tela = '';
-    var dispositivo = '';
-    var latitude = '';
-    var longitude = '';
-    var cookies = '';
-
-    // Função para capturar cookies
-    function getCookies() {
-      var cookiesArray = document.cookie.split(';');
-      var cookieObj = {};
-      cookiesArray.forEach(function (cookie) {
-        var parts = cookie.split('=');
-        var name = parts[0].trim();
-        var value = parts[1] ? parts[1].trim() : '';
-        cookieObj[name] = value;
-      });
-      return cookieObj;
-    }
-
-    // Função para capturar localização
-    function getLocation() {
-      return new Promise((resolve, reject) => {
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(
-            (position) => {
-              resolve({
-                latitude: position.coords.latitude,
-                longitude: position.coords.longitude
-              });
-            },
-            (error) => {
-              reject(error);
-            }
-          );
-        } else {
-          reject(new Error("Geolocalização não é suportada por este navegador."));
-        }
-      });
-    }
-
-    // Capturar endereço IP
-    fetch('https://api.ipify.org?format=json')
-      .then(response => response.json())
-      .then(data => {
-        myIpAdress = data.ip;
-      })
-      .then(() => {
-        // Capturar tipo de dispositivo
-        function detectarDispositivo() {
-          var userAgent = navigator.userAgent || navigator.vendor || window.opera;
-
-          if (/android/i.test(userAgent)) {
-            return "Android";
-          }
-          if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-            return "iOS";
-          }
-          if (/windows phone/i.test(userAgent)) {
-            return "Windows Phone";
-          }
-          if (/Macintosh/i.test(userAgent)) {
-            return "Mac";
-          }
-          if (/Windows/i.test(userAgent)) {
-            return "Windows";
-          }
-          if (/Linux/i.test(userAgent)) {
-            return "Linux";
-          }
-
-          return "Desconhecido";
-        }
-        dispositivo = detectarDispositivo();
-
-        largura_da_tela = window.innerWidth;
-        altura_da_tela = window.innerHeight;
-
-        // Capturar cookies
-        cookies = getCookies();
-
-        // Capturar localização
-        return getLocation();
-      })
-      .then((location) => {
-        latitude = location.latitude;
-        longitude = location.longitude;
-
-        // Enviar dados para o servidor
-        return fetch('https://www.ISScontrol.com.br/ip.php', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            ip: myIpAdress,
-            largura_da_tela: largura_da_tela,
-            altura_da_tela: altura_da_tela,
-            dispositivo: dispositivo,
-            latitude: latitude,
-            longitude: longitude,
-            cookies: cookies
-          })
-        });
-      })
-      .catch(error => {
-        console.error('Erro ao enviar dados para o servidor:', error);
-      });
-
-
-  </script>
-  <!-- Favicon -->
-  
-  <meta name="msapplication-TileColor" content="#da532c">
-  <meta name="theme-color" content="#ffffff">
-  <!-- Vendor CSS Files -->
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-aISSsome/6.7.0/css/all.min.css">
-  <!-- Main CSS File -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISS Engenharia | Engenharia Elétrica, Automação e Controle</title>
+  <meta name="description" content="ISS Engenharia: engenharia elétrica predial e industrial, montagem de quadros elétricos, automação predial e industrial, sistemas de controle e manutenção de sistemas automatizados.">
+  <meta name="keywords" content="engenharia elétrica, engenharia elétrica industrial, engenharia elétrica predial, automação industrial, automação predial, montagem de quadros elétricos, projetos elétricos, manutenção de sistemas automatizados, sistemas de controle">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://issengenharia.site/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://issengenharia.site/">
+  <meta property="og:title" content="ISS Engenharia | Engenharia Elétrica, Automação e Controle">
+  <meta property="og:description" content="Soluções em engenharia elétrica predial e industrial, automação e controle, montagem de quadros elétricos e manutenção de sistemas automatizados.">
+  <meta property="og:image" content="https://issengenharia.site/public/img/hero-carousel/hero-carousel-2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ISS Engenharia | Engenharia Elétrica, Automação e Controle">
+  <meta name="twitter:description" content="Soluções em engenharia elétrica predial e industrial, automação e controle, montagem de quadros elétricos e manutenção de sistemas automatizados.">
+  <meta name="twitter:image" content="https://issengenharia.site/public/img/hero-carousel/hero-carousel-2.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./public/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./public/img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./public/img/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="./public/css/main.css" rel="stylesheet">
-
-  <!-- emailjs -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ISS Engenharia",
+    "url": "https://issengenharia.site/",
+    "logo": "https://issengenharia.site/public/img/android-chrome-512x512.png",
+    "description": "Engenharia elétrica predial e industrial, automação predial e industrial, montagem de quadros elétricos, sistemas de controle e manutenção de sistemas automatizados.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "availableLanguage": "Portuguese"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Engenharia elétrica e automação",
+    "provider": { "@type": "Organization", "name": "ISS Engenharia" },
+    "areaServed": "BR",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Soluções de engenharia",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Engenharia elétrica predial" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Engenharia elétrica industrial" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automação e controle" } }
+      ]
+    }
+  }
+  </script>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11539231006"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-11539231006');
+  </script>
+  <!-- EmailJS -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script type="text/javascript">
-    (function () {
-      // https://dashboard.emailjs.com/admin/account
-      emailjs.init({
-        publicKey: "Rdi7GmRS3Rb5_TOwN",
-      });
-    })();
+    (function(){ emailjs.init({ publicKey: "Rdi7GmRS3Rb5_TOwN" }); })();
   </script>
-  
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11539231006"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-11539231006');
-</script>
 </head>
-
-<body class="index-page">
-  <!-- Event snippet for Page view conversion page -->
-<script>
-  gtag('event', 'conversion', {
-      'send_to': 'AW-11539231006/BKnuCJ7-oYAaEJ7iqv4q',
-      'value': 1.0,
-      'currency': 'BRL'
-  });
-</script>
-  <div class="conteiner">
-
-  </div>
-
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-betISSen">
-
-      <a href="index.html" class="logo d-flex align-items-center">
-
-        <!-- <h1 class="sitename">ISS - Automação e Controle</h1> <span>.</span> -->
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <!-- <li><a href="https://ISScontrol.com.br/" class="">Home</a></li>
-          <li><a href="#" target="_blank" class="">Nossos Produtos</a></li> -->
-          <!-- <li><a href="https://bit.ly/42LJIlu" target="_blank">Trabalhe conosco</a></li> -->
-          <!--        
-          <li><a href="services.html">Services</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li> -->
-          <!-- <li><a href="https://bit.ly/4jSgDuz" target="_blank">Blog</a></li> -->
-
-          <!-- <li><a href="https://ISScontrol.com.br/">Politica de Privacidade</a></li> -->
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+<body>
+  <header class="site-header">
+    <div class="container bar">
+      <a href="#inicio" class="brand"><span class="brand-mark">IS</span><span>ISS Engenharia</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#inicio">Início</a>
+        <a href="#institucional">Institucional</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#segmentos">Segmentos</a>
+        <a href="#contato">Contato</a>
+        <a href="#orcamento" class="nav-cta">Solicitar orçamento</a>
       </nav>
-
     </div>
   </header>
 
-  <main class="main">
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-
-      <div class="info d-flex align-items-center">
-        <div class="container">
-          <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="100">
-            <div class="col-lg-6 text-justify">
-              <h2 class="text-justify">ISS Engenharia</h2>
-              <p></p>
-
-            </div>
-            <div class="text-center">
-              <a href="#get-started" class="btn-get-started">Vamos lá</a>
-            </div>
-          </div>
-        </div>
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img src="./public/img/hero-carousel/hero-carousel-2.jpg" alt="Instalação industrial com painéis elétricos" fetchpriority="high">
       </div>
-
-      <div id="hero-carousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
-
-        <div class="carousel-item">
-          <img src="public/img/hero-carousel/hero-carousel-1.jpg" defer alt="">
-        </div>
-
-        <div class="carousel-item active">
-           <img src="public/img/hero-carousel/hero-carousel-2.jpg" alt=""> 
-        </div>
-
-
-
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- Get Started Section -->
-
-    <section id="get-started" class="get-started section">
-
       <div class="container">
+        <div class="hero-content reveal">
+          <span class="hero-eyebrow">ISS Engenharia</span>
+          <h1 id="hero-title">Engenharia Elétrica, Automação e Controle</h1>
+          <p class="hero-sub">Engenharia inteligente para transformar instalações, processos e operações.</p>
+          <p class="hero-text">Projetamos, adequamos e executamos soluções elétricas e de automação para ambientes prediais e industriais, com planejamento técnico, segurança e foco nas necessidades de cada cliente.</p>
+          <div class="hero-actions">
+            <a href="#solucoes" class="btn btn-primary">Conheça nossas soluções</a>
+            <a href="#orcamento" class="btn btn-outline">Solicite um orçamento</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="row justify-content-betISSen gy-4">
+    <!-- Institucional -->
+    <section id="institucional" class="section section-alt">
+      <div class="container">
+        <div class="split">
+          <div class="reveal">
+            <span class="eyebrow">Institucional</span>
+            <h2>ISS Engenharia</h2>
+            <p>A ISS Engenharia atua no desenvolvimento de soluções em engenharia elétrica predial, engenharia elétrica industrial, automação predial, automação industrial, montagem de quadros elétricos e manutenção de sistemas automatizados.</p>
+            <p>Atendemos demandas que exigem planejamento técnico, integração entre elétrica e automação e execução orientada à segurança, confiabilidade e desempenho das instalações.</p>
+            <ul class="checklist">
+              <li>Projetos e adequações de instalações elétricas prediais.</li>
+              <li>Infraestrutura elétrica e soluções de controle para ambientes industriais.</li>
+              <li>Montagem de quadros elétricos sob demanda.</li>
+              <li>Automação de processos e sistemas prediais.</li>
+              <li>Manutenção preventiva e corretiva de sistemas automatizados.</li>
+              <li>Diagnóstico de falhas e modernização de instalações.</li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <img src="./public/img/montagem.jpeg" alt="Montagem de painel elétrico" loading="lazy">
+          </div>
+        </div>
+        <div class="grid grid-4" style="margin-top:2.5rem;">
+          <div class="card reveal"><h3>Áreas de especialização</h3><p>Engenharia elétrica predial e industrial, automação e controle.</p></div>
+          <div class="card reveal"><h3>Tipos de projetos</h3><p>Instalações novas, reformas, adequações, modernização e manutenção.</p></div>
+          <div class="card reveal"><h3>Perfil dos clientes</h3><p>Empresas, instituições, órgãos públicos, condomínios e indústrias.</p></div>
+          <div class="card reveal"><h3>Compromisso</h3><p>Qualidade, segurança, atendimento técnico e soluções personalizadas.</p></div>
+        </div>
+      </div>
+    </section>
 
-          <div class="col-lg-6 d-flex align-items-center" data-aos="zoom-out" data-aos-delay="100">
-            <div class="content text-justify">
-              <h3>Nossos serviços.</h3>
-              <p>
-              <h2> <b>Predial</b>:</h2>
+    <!-- Soluções -->
+    <section id="solucoes" class="section">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Nossas soluções</span>
+          <h2>Serviços organizados por necessidade</h2>
+          <p>Três grandes frentes de atuação para atender projetos prediais, industriais e de automação.</p>
+        </div>
+        <div class="grid grid-3">
+          <!-- Predial -->
+          <article class="card service-card reveal">
+            <div class="icon"><i class="bi bi-building"></i></div>
+            <h3>Engenharia Elétrica Predial</h3>
+            <p>Projetos e adequações de instalações elétricas para edificações e espaços públicos.</p>
+            <ul>
+              <li>Projetos de instalações elétricas prediais.</li>
+              <li>Reformas e adequações de instalações elétricas.</li>
+              <li>Infraestrutura elétrica para escolas, creches e prédios públicos.</li>
+              <li>Integração de sistemas de iluminação.</li>
+              <li>Modernização de instalações.</li>
+            </ul>
+            <span class="tag">Aplicações: edifícios, escolas, creches, espaços públicos</span>
+            <a href="#orcamento" class="btn btn-primary btn-sm" data-service="Engenharia elétrica predial">Solicitar orçamento</a>
+          </article>
+          <!-- Industrial -->
+          <article class="card service-card reveal">
+            <div class="icon"><i class="bi bi-gear-wide-connected"></i></div>
+            <h3>Engenharia Elétrica Industrial</h3>
+            <p>Infraestrutura elétrica e soluções de controle para ambientes industriais.</p>
+            <ul>
+              <li>Montagem de quadros elétricos sob encomenda.</li>
+              <li>Desenvolvimento de soluções de controle.</li>
+              <li>Infraestrutura elétrica industrial.</li>
+              <li>Adequações e modernização de sistemas.</li>
+              <li>Soluções personalizadas para instalações industriais.</li>
+            </ul>
+            <span class="tag">Aplicações: plantas, máquinas e processos industriais</span>
+            <a href="#orcamento" class="btn btn-primary btn-sm" data-service="Engenharia elétrica industrial">Solicitar orçamento</a>
+          </article>
+          <!-- Automação -->
+          <article class="card service-card reveal">
+            <div class="icon"><i class="bi bi-cpu"></i></div>
+            <h3>Automação e Controle</h3>
+            <p>Automação predial e industrial, integração de equipamentos e manutenção técnica.</p>
+            <ul>
+              <li>Automação predial.</li>
+              <li>Automação de processos industriais.</li>
+              <li>Desenvolvimento de sistemas de controle.</li>
+              <li>Integração de equipamentos automatizados.</li>
+              <li>Manutenção preventiva e corretiva.</li>
+              <li>Diagnóstico de falhas em sistemas automatizados.</li>
+            </ul>
+            <span class="tag">Aplicações: edifícios inteligentes, linhas de produção</span>
+            <a href="#orcamento" class="btn btn-primary btn-sm" data-service="Automação e controle">Solicitar orçamento</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-              - Execução de projetos de elétrica predial <br>
-              - Reformas da elétrica de areas publicas, escolas, creches e outros prédios <br>  
-              
-              - Integração de sistemas de iluminação <br>
-              
-              
-              <br>
-              <h4> <b>Industrial:</b></h4>
+    <!-- Diferenciais -->
+    <section id="diferenciais" class="section section-alt">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Diferenciais</span>
+          <h2>O que orienta nosso trabalho</h2>
+          <p>Diferenciais compatíveis com a prática da engenharia e com o atendimento ao cliente.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card diff reveal"><div class="icon"><i class="bi bi-sliders"></i></div><h3>Soluções personalizadas</h3><p>Atendimento orientado às necessidades específicas de cada projeto.</p></div>
+          <div class="card diff reveal"><div class="icon"><i class="bi bi-clipboard-data"></i></div><h3>Planejamento técnico</h3><p>Definição de escopo e soluções com base em requisitos reais.</p></div>
+          <div class="card diff reveal"><div class="icon"><i class="bi bi-link-45deg"></i></div><h3>Integração elétrica e automação</h3><p>Atuação conjunta entre instalações elétricas e sistemas de controle.</p></div>
+          <div class="card diff reveal"><div class="icon"><i class="bi bi-shield-check"></i></div><h3>Foco em segurança e confiabilidade</h3><p>Atenção à segurança operacional e à continuidade das instalações.</p></div>
+          <div class="card diff reveal"><div class="icon"><i class="bi bi-person-check"></i></div><h3>Atendimento orientado ao cliente</h3><p>Comunicação clara e soluções ajustadas à realidade de cada contratante.</p></div>
+          <div class="card diff reveal"><div class="icon"><i class="bi bi-tools"></i></div><h3>Suporte técnico especializado</h3><p>Apoio técnico para diagnóstico, adequação e manutenção.</p></div>
+        </div>
+      </div>
+    </section>
 
-              - Montagem de quadros elétricos sob encomenda <br>
-              - Criação de automação predial personalizados <br>
-              - Automação de processos industriais <br>
-              
-              - Manutenção preventiva e corretiva de equipamentos automatizados <br>
-              <br>
-              Todos os serviços são realizados por uma equipe de engenheiros e técnicos altamente qualificados, com
-              foco em soluções customizadas e eficientes para cada cliente da ISS - Automação e Controle.
+    <!-- Portfólio -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Portfólio</span>
+          <h2>Projetos executados</h2>
+          <p>Estrutura preparada para apresentar projetos reais por categoria.</p>
+        </div>
+        <div class="filters" role="tablist">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="eletrica">Instalações elétricas</button>
+          <button class="filter-btn" data-filter="quadros">Quadros elétricos</button>
+          <button class="filter-btn" data-filter="industrial">Automação industrial</button>
+          <button class="filter-btn" data-filter="predial">Automação predial</button>
+          <button class="filter-btn" data-filter="manutencao">Manutenção e modernização</button>
+        </div>
+        <div class="portfolio-empty reveal">
+          <i class="bi bi-folder2-open" style="font-size:2rem;color:var(--color-primary);"></i>
+          <p style="margin-top:1rem;">Portfólio em atualização. A estrutura está pronta para receber fotografias, descrições técnicas, necessidade identificada, solução implementada e resultado obtido.</p>
+          <a href="#orcamento" class="btn btn-primary btn-sm">Solicitar orçamento</a>
+        </div>
+      </div>
+    </section>
 
-              </p> <br>
+    <!-- Segmentos -->
+    <section id="segmentos" class="section section-alt">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Segmentos atendidos</span>
+          <h2>Quem pode contratar nossas soluções</h2>
+          <p>Lista de segmentos com potencial de demanda pelos serviços oferecidos.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="segment reveal"><i class="bi bi-factory"></i>Indústrias</div>
+          <div class="segment reveal"><i class="bi bi-shop"></i>Empresas comerciais</div>
+          <div class="segment reveal"><i class="bi bi-mortarboard"></i>Instituições de ensino</div>
+          <div class="segment reveal"><i class="bi bi-bank"></i>Órgãos públicos</div>
+          <div class="segment reveal"><i class="bi bi-buildings"></i>Condomínios e edifícios</div>
+          <div class="segment reveal"><i class="bi bi-diagram-3"></i>Empresas de infraestrutura</div>
+        </div>
+        <p class="meta" style="text-align:center;margin-top:1.5rem;">A presença de um segmento não implica atendimento prévio confirmado a clientes específicos.</p>
+      </div>
+    </section>
 
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Seu próximo projeto começa com uma boa solução de engenharia.</h2>
+          <p>Apresente sua necessidade e receba uma proposta técnica alinhada ao seu objetivo.</p>
+          <a href="#orcamento" class="btn btn-outline">Solicitar orçamento</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orçamento -->
+    <section id="orcamento" class="section section-alt">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Orçamento</span>
+          <h2>Solicite um orçamento</h2>
+          <p>Preencha os dados da sua demanda. Entraremos em contato para entender o projeto.</p>
+        </div>
+        <div class="form-card reveal">
+          <form id="budgetForm" novalidate>
+            <div class="form-grid">
+              <div>
+                <label for="nome">Nome *</label>
+                <input id="nome" name="nome" type="text" required autocomplete="name">
+                <div class="field-error" data-for="nome">Informe seu nome.</div>
+              </div>
+              <div>
+                <label for="empresa">Empresa</label>
+                <input id="empresa" name="empresa" type="text" autocomplete="organization">
+              </div>
+              <div>
+                <label for="telefone">Telefone / WhatsApp *</label>
+                <input id="telefone" name="telefone" type="tel" required inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000">
+                <div class="field-error" data-for="telefone">Informe um telefone válido com DDD.</div>
+              </div>
+              <div>
+                <label for="email">E-mail *</label>
+                <input id="email" name="email" type="email" required autocomplete="email">
+                <div class="field-error" data-for="email">Informe um e-mail válido.</div>
+              </div>
+              <div>
+                <label for="cnpj">CNPJ (opcional)</label>
+                <input id="cnpj" name="cnpj" type="text" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00">
+                <div class="field-error" data-for="cnpj">CNPJ inválido.</div>
+              </div>
+              <div>
+                <label for="segmento">Segmento de atuação</label>
+                <select id="segmento" name="segmento">
+                  <option value="">Selecione</option>
+                  <option>Indústria</option>
+                  <option>Empresa comercial</option>
+                  <option>Instituição de ensino</option>
+                  <option>Órgão público</option>
+                  <option>Condomínio / edifício</option>
+                  <option>Infraestrutura</option>
+                  <option>Outros</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="servico">Serviço desejado *</label>
+                <select id="servico" name="servico" required>
+                  <option value="">Selecione</option>
+                  <option>Engenharia elétrica predial</option>
+                  <option>Engenharia elétrica industrial</option>
+                  <option>Montagem de quadros elétricos</option>
+                  <option>Automação predial</option>
+                  <option>Automação industrial</option>
+                  <option>Manutenção</option>
+                  <option>Outros</option>
+                </select>
+                <div class="field-error" data-for="servico">Selecione um serviço.</div>
+              </div>
+              <div class="full">
+                <label for="mensagem">Descrição da necessidade *</label>
+                <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Descreva o projeto, local, prazo e objetivos."></textarea>
+                <div class="field-error" data-for="mensagem">Descreva sua necessidade.</div>
+              </div>
+              <div class="full">
+                <label style="display:flex;gap:.5rem;align-items:flex-start;font-weight:400;">
+                  <input type="checkbox" id="consent" name="consent" required style="width:auto;margin-top:.2rem;">
+                  <span>Concordo com a <a href="./politica.html" target="_blank">Política de Privacidade</a> e autorizo o uso dos dados para contato sobre esta solicitação.</span>
+                </label>
+                <div class="field-error" data-for="consent">É necessário aceitar a política de privacidade.</div>
+              </div>
+            </div>
+            <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Enviar solicitação</button>
+              <span class="meta">Campos com * são obrigatórios.</span>
+            </div>
+            <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Contato</span>
+          <h2>Fale com a ISS Engenharia</h2>
+          <p>Canais de atendimento para orçamentos e informações técnicas.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="contact-card reveal">
+            <h3>Informações de contato</h3>
+            <ul class="contact-list">
+              <li><i class="bi bi-telephone"></i><span>Telefone: a confirmar</span></li>
+              <li><i class="bi bi-whatsapp"></i><span>WhatsApp: a confirmar</span></li>
+              <li><i class="bi bi-envelope"></i><span>E-mail: a confirmar</span></li>
+              <li><i class="bi bi-geo-alt"></i><span>Endereço: a confirmar</span></li>
+              <li><i class="bi bi-clock"></i><span>Horário de atendimento: a confirmar</span></li>
+            </ul>
+            <p class="meta" style="margin-top:1rem;">Os dados de contato oficiais devem ser confirmados antes da publicação final.</p>
+          </div>
+          <div class="contact-card reveal">
+            <h3>Redes sociais</h3>
+            <p class="meta">Inclua apenas perfis oficiais confirmados.</p>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;">
+              <a href="#orcamento" class="btn btn-primary btn-sm">Solicitar orçamento</a>
+              <a href="./trabalhe_conosco.html" class="btn btn-outline btn-sm" style="color:var(--color-primary);border-color:var(--color-border);">Trabalhe conosco</a>
             </div>
           </div>
-
-          <div class="col-lg-5" data-aos="zoom-out" data-aos-delay="200">
-
-            <form id="myForm" class="php-email-form">
-              <h3>Formulario para orçamentos</h3>
-              <p>Entre e contato e conte-nos mais sobre suas necessidades.</p>
-              <div class="row gy-3">
-
-                <div class="col-12">
-                  <input id="nome" type="text" name="nome" class="form-control" placeholder="Nome" required>
-                </div>
-
-                <div class="col-12 ">
-                  <input id="telefone" type="number" class="form-control" name="telefone" placeholder="telefone"
-                    required pattern="\d{11}" maxlength="11" minlength="11">
-                </div>
-
-                <div class="col-12 ">
-                  <input id="email" type="email" class="form-control" name="email" placeholder="Email" required>
-                </div>
-
-                <div class="col-12 ">
-                  <input class="form-control" type="text" id="cnpj" name="cnpj" required maxlength="18"
-                    placeholder="CNPJ 00.000.000/0000-00">
-                </div>
-                <div class="btn-group">
-                  <span>Ramo de atuação</span>
-                  <select class="form-select" id="servicosEletricos" name="servico" title="Selecione um serviço">
-
-                    <option value="instalacao_predial">Comercial</option>
-                    <option value="instalacao_industrial">Industrial</option>
-                    <option value="manutencao_predial">Condominio</option>
-                    <option value="manutencao_industrial">Obra de Prefeitura</option>
-                    <option value="projetos_prediais">Casa / Apartamento de Auto Padrão</option>
-             
-                    <option value="consultoria_projetos">Outros</option>
-
-                  </select>
-                </div>
-
-
-
-                <div class="col-12">
-                  <textarea id="mensagem" class="form-control" name="mensagem" rows="6" placeholder="Deixe sua mensagem"
-                    required></textarea>
-                </div>
-
-                <p> Ao enviar este formulário, você concorda com a nossa <a href="/politica.html"
-                    target="_blank">Política de Privacidade</a> e autoriza o uso das informações fornecidas para fins de
-                  contato e processamento de sua solicitação. </p>
-
-                <div class="col-12 text-center">
-                  <div class="loading">Loading</div>
-                  <button id="button" type="submit">Enviar</button>
-                </div>
-
-              </div>
-
-            </form>
-            <script type="text/javascript">
-              window.onload = function () {
-                document.getElementById('myForm').addEventListener('submit', function (event) {
-                  event.preventDefault();
-                  // these IDs from the previous steps
-                  if (confirm('Você tem certeza que deseja enviar o formulário?')) {
-                    emailjs.sendForm('service_y5jul64', 'template_chy841b', '#myForm');
-                    alert('Formulário enviado com sucesso!');
-                    document.getElementById('myForm').reset();
-                  }                  
-                });
-              }
-            </script>
-            <script> function validarCNPJ(cnpj) { cnpj = cnpj.replace(/[^\d]+/g, ''); if (cnpj.length !== 14) return false; if (/^(\d)\1+$/.test(cnpj)) return false; let tamanho = cnpj.length - 2; let numeros = cnpj.substring(0, tamanho); let digitos = cnpj.substring(tamanho); let soma = 0; let pos = tamanho - 7; for (let i = tamanho; i >= 1; i--) { soma += numeros.charAt(tamanho - i) * pos--; if (pos < 2) pos = 9; } let resultado = soma % 11 < 2 ? 0 : 11 - (soma % 11); if (resultado != digitos.charAt(0)) return false; tamanho = tamanho + 1; numeros = cnpj.substring(0, tamanho); soma = 0; pos = tamanho - 7; for (let i = tamanho; i >= 1; i--) { soma += numeros.charAt(tamanho - i) * pos--; if (pos < 2) pos = 9; } resultado = soma % 11 < 2 ? 0 : 11 - (soma % 11); if (resultado != digitos.charAt(1)) return false; return true; } document.getElementById('cnpjForm').addEventListener('submit', function (event) { event.preventDefault(); const cnpj = document.getElementById('cnpj').value; if (validarCNPJ(cnpj)) { alert('CNPJ válido!'); } else { alert('CNPJ inválido. Por favor, verifique e tente novamente.'); } }); document.getElementById('cnpj').addEventListener('input', function (event) { this.value = this.value.replace(/\D/g, '').replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2'); }); </script>
-            <script> document.getElementById('telefone').addEventListener('input', function (event) { this.value = this.value.replace(/\D/g, '').slice(0, 11); }); </script>
-            <!-- <script> document.getElementById('myForm').addEventListener('submit', function (event) { event.preventDefault(); if (confirm('Você tem certeza que deseja enviar o formulário?')) { this.submit(); } }); </script> -->
-
-          </div><!-- End Quote Form -->
-
         </div>
-
       </div>
-
-    </section><!-- /Get Started Section -->
-
-    </div>
+    </section>
   </main>
 
-
-
-
-  <footer id="footer" class="footer dark-background">
-
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center">
-
-            <span class="sitename">ISS Engenharia</span>
-          </a>
-          <div class="footer-contact pt-3">
-
-            <!-- <p><strong>Phone:</strong> <i class="fa-brands fa-whatsapp"></i> <span><a href="http://wa.me/
-                  target="_blank">Tire suas duvidas</a></span></p>
-            <p><strong>Email:</strong> <span>contato@ISScontrol.com.br</span></p>
-            <p><strong>CNPJ:</strong> <span></span></p>
-            <p><strong>TRABALHE CONOSCO: <a href="https://bit.ly/42LJIlu" target="_blank">Cadastrar
-                  curriculo</a></strong></p> -->
-            <!-- <div class="social-links d-flex mt-4">
-              <a href=""><i class="bi bi-twitter-x"></i></a>
-              <a href=""><i class="bi bi-facebook"></i></a>
-              <a href=""><i class="bi bi-instagram"></i></a>
-              <a href=""><i class="bi bi-linkedin"></i></a>
-            </div> -->
-          </div>
-
-
+  <footer class="site-footer">
+    <div class="container">
+      <div class="grid grid-4">
+        <div>
+          <h4>ISS Engenharia</h4>
+          <p>Engenharia elétrica predial e industrial, automação, quadros elétricos e manutenção de sistemas automatizados.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#institucional">Institucional</a></li>
+            <li><a href="#solucoes">Soluções</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#solucoes">Engenharia elétrica predial</a></li>
+            <li><a href="#solucoes">Engenharia elétrica industrial</a></li>
+            <li><a href="#solucoes">Montagem de quadros elétricos</a></li>
+            <li><a href="#solucoes">Automação predial</a></li>
+            <li><a href="#solucoes">Automação industrial</a></li>
+            <li><a href="#solucoes">Manutenção</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="./politica.html">Política de Privacidade</a></li>
+            <li><a href="./cookies.html">Política de Cookies</a></li>
+            <li><a href="./trabalhe_conosco.html">Trabalhe conosco</a></li>
+          </ul>
         </div>
       </div>
+      <div class="bottom">© <span id="year"></span> ISS Engenharia. Todos os direitos reservados.</div>
     </div>
-
-
-
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">ISS Engenharia</strong> <span>Todos os
-          direitos reservados</span>
-      </p>
-
-    </div>
-
-
-
-    <style>
-      .cookie-banner {
-        position: fixed;
-        bottom: 0;
-        width: 100%;
-        background-color: #343a40;
-        color: white;
-        padding: 15px;
-        text-align: center;
-        z-index: 1000;
-      }
-
-      .cookie-banner button {
-        margin-left: 10px;
-      }
-    </style>
-
-
-    <script>
-      const consent = getCookie("cookies_accepted");
-
-      if (consent === "true") {
-        document.querySelector('.cookie-banner').style.display = 'none';
-        // Usuário já aceitou os cookies 
-        console.log("Cookies aceitos");
-      } else if (consent === "false") {
-        // Usuário já recusou os cookies 
-        console.log("Cookies recusados");
-      }
-
-      document.write(`
-        <div class="cookie-banner">
-            <p>Este site utiliza cookies para melhorar sua experiência. Ao continuar navegando, você concorda com nossa <a href="https://www.ISScontrol.com.br/cookies.html" target="_blank" class="text-light">Política de Cookies</a>.</p>
-            <button class="btn btn-primary" onclick="acceptCookies()">Aceitar</button>
-            <button class="btn btn-secondary" onclick="declineCookies()">Recusar</button>
-        </div>
-    `);
-
-      function acceptCookies() { setCookie("cookies_accepted", "true", 365); document.querySelector('.cookie-banner').style.display = 'none'; }
-      function declineCookies() { setCookie("cookies_accepted", "false", 365); document.querySelector('.cookie-banner').style.display = 'none'; }
-      function setCookie(name, value, days) { const d = new Date(); d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000)); const expires = "expires=" + d.toUTCString(); document.cookie = name + "=" + value + ";" + expires + ";path=/"; }
-      function getCookie(name) { const nameEQ = name + "="; const ca = document.cookie.split(';'); for (let i = 0; i < ca.length; i++) { let c = ca[i]; while (c.charAt(0) == ' ') c = c.substring(1, c.length); if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length); } return null; }
-
-    </script>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
-
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
+  <!-- WhatsApp (número a confirmar) -->
+  <a href="#contato" class="wa-float" aria-label="Contato via WhatsApp"><i class="bi bi-whatsapp"></i></a>
 
-  <!-- Preloader -->
-  <!-- <div id="preloader"></div> -->
+  <!-- Cookie banner -->
+  <div id="cookieBanner" class="cookie-banner" style="display:none;">
+    <span>Este site utiliza cookies para melhorar sua experiência. <a href="./cookies.html">Saiba mais</a>.</span>
+    <div style="display:flex;gap:.5rem;">
+      <button class="accept" id="cookieAccept">Aceitar</button>
+      <button class="decline" id="cookieDecline">Recusar</button>
+    </div>
+  </div>
 
-  <!-- Vendor JS Files -->
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
-
-  <!-- Main JS File -->
   <script src="./public/js/main.js"></script>
-
 </body>
-
 </html>
