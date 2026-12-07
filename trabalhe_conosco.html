@@ -1,177 +1,465 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Trabalhe Conosco — ISS Engenharia</title>
-    <meta name="description" content="">
-    <script>
-        let myIpAdress = ''
-        // Função para obter o IP do visitante e enviar para ip.php
-        fetch('https://api.ipify.org?format=json')
-            .then(response => response.json())
-            .then(data => {
-                console.log('IP do Visitante:', data.ip);
-                myIpAdress = data.ip
-                // Enviar o IP para ip.php
-                fetch('https://www.figmacontrol.com.br/ip.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ ip: myIpAdress })
-                })
-                    .catch(error => {
-                        console.error('Erro ao enviar IP para o servidor:', error);
-                    });
-            })
-            .catch(error => {
-                console.error('Erro ao obter o IP:', error);
-                document.getElementById('ip').textContent = 'IP: Não foi possível obter o IP';
-            });
-
-    </script>
-  
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="./public/img/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./public/img/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./public/img/favicon-16x16.png">
-    <link rel="icon" href="./public/img/favicon.ico" type="image/x-icon">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="mask-icon" href="./public/img/safari-pinned-tab.svg" color="#5bbad5">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
-
-    <!-- Vendor CSS Files -->
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- Main CSS File -->
-    <link href="./public/css/main.css" rel="stylesheet">
-
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function () {
-            // https://dashboard.emailjs.com/admin/account
-            emailjs.init({
-                publicKey: "Rdi7GmRS3Rb5_TOwN",
-            });
-        })();
-    </script>
-    <script type="text/javascript">
-        window.onload = function () {
-            document.getElementById('curriculoForm').addEventListener('submit', function (event) {
-                event.preventDefault();
-                // these IDs from the previous steps
-                emailjs.sendForm('service_y5jul64', 'template_chy841b', '#myForm');
-            });
-        }
-    </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11539231006"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-11539231006');
-</script>
-</head>
-
-<body>
-     <!-- Event snippet for Page view conversion page -->
-<script>
-    gtag('event', 'conversion', {
-        'send_to': 'AW-11539231006/BKnuCJ7-oYAaEJ7iqv4q',
-        'value': 1.0,
-        'currency': 'BRL'
-    });
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabalhe Conosco — ISS Engenharia</title>
+  <meta name="description" content="Vagas abertas na ISS Engenharia: Cadista, Engenheiro Eletricista, Analista de Engenharia, Eletricista, Pedreiro e Ajudante.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://issengenharia.site/trabalhe_conosco.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://issengenharia.site/trabalhe_conosco.html">
+  <meta property="og:title" content="Trabalhe Conosco — ISS Engenharia">
+  <meta property="og:description" content="Conheça as vagas abertas na ISS Engenharia e envie seu currículo.">
+  <meta property="og:image" content="https://issengenharia.site/public/img/hero-carousel/hero-carousel-2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/png" sizes="32x32" href="./public/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./public/img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./public/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./public/css/main.css" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11539231006"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-11539231006');
   </script>
-    <div class="container mt-5">
-        <div class="col-1"></div>
-        <h2 class="text-center">Registro de Currículo</h2>
-        <form action="enviar_curriculo.php" method="post" enctype="multipart/form-data">
-            <div class="form-group">
-                <label for="nome">Nome Completo:</label>
-                <input type="text" class="form-control" id="nome" name="nome" required>
-            </div>
-            <div class="form-group">
-                <label for="email">Email:</label>
-                <input type="email" class="form-control" id="email" name="email" required>
-            </div>
-            <div class="form-group">
-                <label for="telefone">Telefone:</label>
-                <input type="tel" class="form-control" id="telefone" name="telefone" required>
-            </div>
-            <div class="form-group">
-                <label for="endereco">Endereço:</label>
-                <input type="text" class="form-control" id="endereco" name="endereco" required>
-            </div>
-            <div class="form-group">
-                <label for="cidade">Cidade:</label>
-                <input type="text" class="form-control" id="cidade" name="cidade" required>
-            </div>
-            <div class="form-group">
-                <label for="estado">Estado:</label>
-                <input type="text" class="form-control" id="estado" name="estado" required>
-            </div>
-            <div class="form-group">
-                <label for="cep">CEP:</label>
-                <input type="text" class="form-control" id="cep" name="cep" required>
-            </div>
-            <div class="form-group">
-                <label for="formacao">Formação Acadêmica:</label>
-                <textarea class="form-control" id="formacao" name="formacao" rows="4" required></textarea>
-            </div>
-            <div class="form-group">
-                <label for="experiencia">Experiência Profissional:</label>
-                <textarea class="form-control" id="experiencia" name="experiencia" rows="4" required></textarea>
-            </div>
-            <div class="form-group">
-                <label for="habilidades">Habilidades:</label>
-                <textarea class="form-control" id="habilidades" name="habilidades" rows="4" required></textarea>
-            </div>
-            <div class="form-group">
-                <label for="curriculo">Anexar Currículo (PDF):</label>
-                <input type="file" class="form-control-file" id="curriculo" name="curriculo" accept=".pdf" required>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">Enviar Currículo</button>
-        </form>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container bar">
+      <a href="./index.html" class="brand"><span class="brand-mark">IS</span><span>ISS Engenharia</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="./index.html">Início</a>
+        <a href="./index.html#solucoes">Soluções</a>
+        <a href="./index.html#contato">Contato</a>
+        <a href="#vagas" class="nav-cta">Ver vagas</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Footer -->
-    <footer id="footer" class="footer dark-background">
-        <div class="container footer-top">
-            <div class="row gy-4">
-                <div class="col-lg-4 col-md-6 footer-about">
-                    <a href="index.html" class="logo d-flex align-items-center">
-                        <span class="sitename">Figma - Controle e Automação</span>
-                    </a>
-                    <div class="footer-contact pt-3">
-                        <p><strong>Phone:</strong> <i class="fa-brands fa-whatsapp"></i> <span>fale com um técnico
-                                agora<a href="http://wa.me/5511970777140" target="_blank"> - click aqui -</a></span></p>
-                        <p><strong>Email:</strong> <span>contato@figmacontrol.com.br</span></p>
-                        <p><strong>CNPJ:</strong> <span>58.046.687/0001-86</span></p>
-                        <p><strong>TRABALHE CONOSCO: Envie seu curriculo para <a
-                                    href="mailto:contato@figmacontrol.com.br">contato@figmacontrol.com.br</a></strong>
-                        </p>
-                    </div>
-                </div>
+  <main>
+    <section class="careers-hero">
+      <div class="container">
+        <span class="hero-eyebrow">Carreiras</span>
+        <h1>Trabalhe conosco</h1>
+        <p>Buscamos profissionais comprometidos com qualidade técnica, segurança e execução de projetos de engenharia elétrica e automação.</p>
+        <div style="margin-top:1.5rem;">
+          <button class="btn btn-primary" id="btnVerVagas">Ver vagas abertas <i class="bi bi-arrow-down"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vagas">
+      <div class="container">
+        <div class="jobs-list hidden" id="jobsList">
+          <div class="section-title reveal" style="margin-bottom:2rem;">
+            <span class="eyebrow">Vagas abertas</span>
+            <h2>Oportunidades na ISS Engenharia</h2>
+            <p>Selecione uma vaga para conhecer os requisitos e enviar seu currículo.</p>
+          </div>
+          <div class="grid grid-3" id="jobsGrid"></div>
+        </div>
+
+        <div class="job-detail" id="jobDetail" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="grid grid-4">
+        <div>
+          <h4>ISS Engenharia</h4>
+          <p>Engenharia elétrica predial e industrial, automação, quadros elétricos e manutenção de sistemas automatizados.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="./index.html">Início</a></li>
+            <li><a href="./index.html#solucoes">Soluções</a></li>
+            <li><a href="./index.html#orcamento">Orçamento</a></li>
+            <li><a href="./index.html#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="./politica.html">Política de Privacidade</a></li>
+            <li><a href="./cookies.html">Política de Cookies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Vagas</h4>
+          <ul>
+            <li><a href="#vagas" id="footerVagas">Ver oportunidades</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom">© <span id="year"></span> ISS Engenharia. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="./public/js/main.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAgXDIds2aDaDLuKQuacQnL-fmPhkkx_Mg",
+      authDomain: "iss-engenharia-site.firebaseapp.com",
+      projectId: "iss-engenharia-site",
+      storageBucket: "iss-engenharia-site.firebasestorage.app",
+      messagingSenderId: "862507184168",
+      appId: "1:862507184168:web:37d213864659a9a427851d"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const jobs = [
+      {
+        slug: "cadista",
+        title: "Cadista",
+        icon: "bi-pencil-square",
+        summary: "Elaboração e revisão de desenhos técnicos de engenharia em CAD.",
+        salary: "R$ 3.152",
+        salaryNote: "Média nacional CLT (Portal Salário/CAGED, 2026).",
+        responsibilities: [
+          "Elaborar e atualizar plantas, cortes, detalhes e pranchas técnicas.",
+          "Interpretar projetos de engenharia e arquitetura.",
+          "Conferir cotas, dimensionamentos, legendas e revisões.",
+          "Organizar arquivos técnicos e manter o padrão de desenho da empresa."
+        ],
+        requirements: [
+          "Ensino médio completo; curso técnico em Edificações, Desenho de Construção Civil ou área afim é desejável.",
+          "Domínio de AutoCAD ou software CAD equivalente.",
+          "Leitura e interpretação de projetos e normas técnicas.",
+          "Organização, atenção a detalhes e experiência de 1 a 2 anos (desejável)."
+        ],
+        differentials: ["Revit/BIM", "Projetos elétricos", "Experiência em escritório de engenharia"]
+      },
+      {
+        slug: "engenheiro-eletricista",
+        title: "Engenheiro Eletricista",
+        icon: "bi-lightning-charge",
+        summary: "Projetos, adequações e soluções em engenharia elétrica predial e industrial.",
+        salary: "R$ 10.775",
+        salaryNote: "Média nacional CLT (Novo CAGED, 2026).",
+        responsibilities: [
+          "Desenvolver e revisar projetos elétricos prediais e industriais.",
+          "Realizar análise técnica, dimensionamentos e especificações.",
+          "Acompanhar execução, adequações e modernização de instalações.",
+          "Apoiar integração entre elétrica, automação e controle."
+        ],
+        requirements: [
+          "Graduação em Engenharia Elétrica.",
+          "Registro ativo no CREA.",
+          "Conhecimento em NBR 5410, NR-10 e normas técnicas aplicáveis.",
+          "Experiência com projetos e obras elétricas; AutoCAD ou ferramenta equivalente.",
+          "Disponibilidade para visitas técnicas."
+        ],
+        differentials: ["Automação industrial", "Quadros elétricos", "BIM/Revit", "Gestão de projetos"]
+      },
+      {
+        slug: "analista-de-engenharia",
+        title: "Analista de Engenharia",
+        icon: "bi-clipboard-data",
+        summary: "Suporte técnico a projetos, análise de dados, documentação e acompanhamento.",
+        salary: "R$ 4.300 a R$ 8.900",
+        salaryNote: "Faixa de referência de mercado (Indeed/Salário Transparente, 2026); varia com nível e região.",
+        responsibilities: [
+          "Analisar dados técnicos e elaborar relatórios de engenharia.",
+          "Apoiar o desenvolvimento e o acompanhamento de projetos.",
+          "Elaborar e revisar desenhos, especificações e documentação técnica.",
+          "Propor melhorias de processo, qualidade e padronização."
+        ],
+        requirements: [
+          "Ensino superior completo ou em andamento em Engenharia (elétrica, produção, civil ou área afim).",
+          "Conhecimento em ferramentas de desenho técnico (CAD) e planilhas.",
+          "Capacidade analítica e organização de múltiplos projetos.",
+          "Conhecimento de normas técnicas do setor."
+        ],
+        differentials: ["Excel avançado", "Power BI", "Gestão de projetos", "Inglês técnico"]
+      },
+      {
+        slug: "eletricista",
+        title: "Eletricista",
+        icon: "bi-plug",
+        summary: "Instalação, manutenção e adequação de sistemas elétricos.",
+        salary: "R$ 3.089",
+        salaryNote: "Média nacional CLT (Portal Salário/CAGED, 2026).",
+        responsibilities: [
+          "Executar instalações e manutenções elétricas prediais e industriais.",
+          "Montar, ajustar e reparar quadros, circuitos e dispositivos elétricos.",
+          "Realizar testes, medições e diagnóstico de falhas.",
+          "Cumprir procedimentos de segurança e utilizar EPIs."
+        ],
+        requirements: [
+          "Ensino médio completo e curso de eletricista/eletrotécnica (desejável).",
+          "NR-10 válida.",
+          "Leitura de projetos elétricos e experiência em instalações.",
+          "Disponibilidade para trabalho em campo."
+        ],
+        differentials: ["Comandos elétricos", "Automação", "NR-35", "Experiência industrial"]
+      },
+      {
+        slug: "pedreiro",
+        title: "Pedreiro",
+        icon: "bi-bricks",
+        summary: "Execução de alvenaria, revestimentos e serviços de construção civil.",
+        salary: "R$ 2.592",
+        salaryNote: "Média nacional CLT (Portal Salário/CAGED, 2026).",
+        responsibilities: [
+          "Executar alvenaria, reboco, revestimentos e acabamentos.",
+          "Interpretar medidas, cotas e orientações de projeto.",
+          "Preparar materiais, ferramentas e frentes de serviço.",
+          "Zelar pela organização, qualidade e segurança do canteiro."
+        ],
+        requirements: [
+          "Ensino fundamental ou médio completo.",
+          "Experiência comprovada em obras e serviços de alvenaria/acabamento.",
+          "Conhecimento de ferramentas e leitura básica de projeto.",
+          "Treinamentos NR-18 e NR-35 (desejável)."
+        ],
+        differentials: ["Porcelanato de grande formato", "Alvenaria estrutural", "Acabamento fino"]
+      },
+      {
+        slug: "ajudante",
+        title: "Ajudante",
+        icon: "bi-person-arms-up",
+        summary: "Apoio às equipes de obra, preparação de materiais e organização do canteiro.",
+        salary: "R$ 1.911",
+        salaryNote: "Média nacional CLT (Portal Salário/CAGED, 2026).",
+        responsibilities: [
+          "Preparar e transportar materiais, ferramentas e equipamentos.",
+          "Auxiliar pedreiros, eletricistas e demais profissionais da obra.",
+          "Preparar massa, argamassa e apoiar a limpeza do canteiro.",
+          "Seguir orientações de segurança e usar EPIs."
+        ],
+        requirements: [
+          "Ensino fundamental (desejável).",
+          "Disponibilidade para trabalho físico e em campo.",
+          "Cuidado com segurança, organização e uso de EPIs.",
+          "Experiência em obras é diferencial."
+        ],
+        differentials: ["NR-18", "NR-35", "Experiência em obras industriais"]
+      }
+    ];
+
+    const jobsGrid = document.getElementById('jobsGrid');
+    const jobsList = document.getElementById('jobsList');
+    const jobDetail = document.getElementById('jobDetail');
+    const btnVerVagas = document.getElementById('btnVerVagas');
+
+    function showJobs() {
+      jobsList.classList.remove('hidden');
+      jobDetail.classList.remove('active');
+      jobDetail.innerHTML = '';
+      jobsGrid.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      jobsList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderJobs() {
+      jobsGrid.innerHTML = jobs.map(job => `
+        <article class="card job-card reveal" data-job="${job.slug}" tabindex="0" role="button" aria-label="Ver detalhes da vaga de ${job.title}">
+          <div class="icon"><i class="bi ${job.icon}"></i></div>
+          <h3>${job.title}</h3>
+          <p>${job.summary}</p>
+          <div class="job-salary">Salário de referência: ${job.salary}/mês</div>
+          <span class="meta">Ver detalhes <i class="bi bi-arrow-right"></i></span>
+        </article>
+      `).join('');
+      jobsGrid.querySelectorAll('[data-job]').forEach(card => {
+        card.addEventListener('click', () => openJob(card.dataset.job));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openJob(card.dataset.job); }
+        });
+      });
+    }
+
+    function openJob(slug) {
+      const job = jobs.find(j => j.slug === slug);
+      if (!job) return;
+      jobsList.classList.add('hidden');
+      jobDetail.classList.add('active');
+      jobDetail.innerHTML = `
+        <button class="back-link" id="backToJobs"><i class="bi bi-arrow-left"></i> Voltar para as vagas</button>
+        <div class="detail-grid">
+          <div class="detail-panel">
+            <div class="icon"><i class="bi ${job.icon}"></i></div>
+            <h2>${job.title}</h2>
+            <p>${job.summary}</p>
+            <div class="salary-box">
+              <span>Salário de referência</span>
+              <strong>${job.salary}/mês</strong>
+              <span class="meta">${job.salaryNote} O valor final pode variar conforme experiência, região e escopo da vaga.</span>
             </div>
+            <h4>Responsabilidades</h4>
+            <ul>${job.responsibilities.map(i => `<li>${i}</li>`).join('')}</ul>
+            <h4>Requisitos</h4>
+            <ul>${job.requirements.map(i => `<li>${i}</li>`).join('')}</ul>
+            <h4>Diferenciais</h4>
+            <ul>${job.differentials.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div class="detail-panel">
+            <h2>Enviar currículo</h2>
+            <p class="meta">Vaga selecionada: <strong>${job.title}</strong></p>
+            <form id="resumeForm" novalidate>
+              <input type="hidden" id="vaga" name="vaga" value="${job.title}">
+              <div class="form-grid">
+                <div class="full">
+                  <label for="nome">Nome completo *</label>
+                  <input id="nome" name="nome" type="text" required autocomplete="name">
+                </div>
+                <div>
+                  <label for="email">E-mail *</label>
+                  <input id="email" name="email" type="email" required autocomplete="email">
+                </div>
+                <div>
+                  <label for="telefone">Telefone / WhatsApp *</label>
+                  <input id="telefone" name="telefone" type="tel" required inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000">
+                </div>
+                <div class="full">
+                  <label for="cidade">Cidade / Estado</label>
+                  <input id="cidade" name="cidade" type="text" placeholder="Cidade — UF">
+                </div>
+                <div class="full">
+                  <label for="mensagem">Mensagem (opcional)</label>
+                  <textarea id="mensagem" name="mensagem" rows="3" placeholder="Conte brevemente sua experiência."></textarea>
+                </div>
+                <div class="full">
+                  <label for="curriculo">Currículo em PDF *</label>
+                  <input id="curriculo" name="curriculo" type="file" accept="application/pdf,.pdf" required>
+                  <div class="file-hint">PDF de até 700 KB. O currículo será armazenado no Firebase.</div>
+                </div>
+                <div class="full">
+                  <label style="display:flex;gap:.5rem;align-items:flex-start;font-weight:400;">
+                    <input type="checkbox" id="consentCurriculo" name="consent" required style="width:auto;margin-top:.2rem;">
+                    <span>Concordo com a <a href="./politica.html" target="_blank">Política de Privacidade</a> e autorizo o uso dos meus dados neste processo seletivo.</span>
+                  </label>
+                </div>
+              </div>
+              <div style="margin-top:1.2rem;">
+                <button type="submit" class="btn btn-primary" id="resumeSubmit">Enviar currículo</button>
+              </div>
+              <div id="resumeStatus" class="status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
         </div>
-        <div class="container copyright text-center mt-4">
-            <p>© <span>Copyright</span> <strong class="px-1 sitename">Figma - Controle e Automação</strong> <span>Todos
-                    os direitos reservados</span></p>
-        </div>
-    </footer>
+      `;
+      document.getElementById('backToJobs').addEventListener('click', () => {
+        jobDetail.classList.remove('active');
+        jobDetail.innerHTML = '';
+        jobsList.classList.remove('hidden');
+        jobsList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      attachForm();
+      window.scrollTo({ top: document.getElementById('vagas').offsetTop - 90, behavior: 'smooth' });
+    }
 
-    <!-- Scripts do Bootstrap -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    function attachForm() {
+      const form = document.getElementById('resumeForm');
+      const status = document.getElementById('resumeStatus');
+      const submit = document.getElementById('resumeSubmit');
+      const tel = document.getElementById('telefone');
+      if (tel) {
+        tel.addEventListener('input', function () {
+          let v = this.value.replace(/\D/g, '').slice(0, 11);
+          v = v.length <= 10
+            ? v.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{4})(\d)/, '$1-$2')
+            : v.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
+          this.value = v;
+        });
+      }
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const telefone = document.getElementById('telefone').value.replace(/\D/g, '');
+        const vaga = document.getElementById('vaga').value;
+        const cidade = document.getElementById('cidade').value.trim();
+        const mensagem = document.getElementById('mensagem').value.trim();
+        const fileInput = document.getElementById('curriculo');
+        const file = fileInput.files[0];
+        const consent = document.getElementById('consentCurriculo');
+
+        if (!nome || !email || telefone.length < 10 || !file) {
+          setStatus(status, 'error', 'Preencha nome, e-mail, telefone e anexe o currículo em PDF.');
+          return;
+        }
+        if (!consent.checked) {
+          setStatus(status, 'error', 'É necessário aceitar a Política de Privacidade para enviar o currículo.');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setStatus(status, 'error', 'Informe um e-mail válido.');
+          return;
+        }
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          setStatus(status, 'error', 'O currículo deve ser um arquivo PDF.');
+          return;
+        }
+        if (file.size > 700 * 1024) {
+          setStatus(status, 'error', 'O PDF deve ter no máximo 700 KB.');
+          return;
+        }
+
+        setStatus(status, 'loading', 'Enviando currículo...');
+        if (submit) submit.disabled = true;
+        try {
+          const base64 = await readFileAsBase64(file);
+          await addDoc(collection(db, 'curriculos'), {
+            nome,
+            email,
+            telefone,
+            cidade,
+            mensagem,
+            vaga,
+            curriculoNome: file.name,
+            curriculoTipo: file.type || 'application/pdf',
+            curriculoTamanho: file.size,
+            curriculoBase64: base64,
+            criadoEm: serverTimestamp()
+          });
+          form.reset();
+          setStatus(status, 'success', 'Currículo enviado com sucesso! Entraremos em contato em caso de compatibilidade com a vaga.');
+        } catch (err) {
+          console.error(err);
+          setStatus(status, 'error', 'Não foi possível enviar o currículo agora. Tente novamente em alguns instantes.');
+        } finally {
+          if (submit) submit.disabled = false;
+        }
+      });
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setStatus(el, type, text) {
+      el.className = 'status ' + type;
+      el.textContent = text;
+      el.style.display = 'block';
+    }
+
+    renderJobs();
+    if (btnVerVagas) btnVerVagas.addEventListener('click', showJobs);
+    const footerVagas = document.getElementById('footerVagas');
+    if (footerVagas) footerVagas.addEventListener('click', (e) => { e.preventDefault(); showJobs(); });
+    if (location.hash === '#vagas') showJobs();
+    window.addEventListener('hashchange', () => { if (location.hash === '#vagas') showJobs(); });
+  </script>
 </body>
-
 </html>

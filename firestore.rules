@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /curriculos/{docId} {
+      allow create: if request.resource.data.nome is string
+                    && request.resource.data.nome.size() >= 2
+                    && request.resource.data.nome.size() <= 120
+                    && request.resource.data.email is string
+                    && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+                    && request.resource.data.vaga in ['Cadista', 'Engenheiro Eletricista', 'Analista de Engenharia', 'Eletricista', 'Pedreiro', 'Ajudante']
+                    && request.resource.data.curriculoTipo == 'application/pdf'
+                    && request.resource.data.curriculoTamanho is int
+                    && request.resource.data.curriculoTamanho > 0
+                    && request.resource.data.curriculoTamanho <= 716800
+                    && request.resource.data.curriculoBase64 is string
+                    && request.resource.data.curriculoBase64.size() > 0;
+      allow read, update, delete: if false;
+    }
+  }
+}
